@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Маршрутка № 13 — 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <span>💰 <b id="money">0</b> ₽</span>
+    <span><b id="face">🙂</b> <i id="moodBar"><i id="moodFill"></i></i></span>
+    <span>⏱ <b id="time">180</b></span>
+    <span>🚏 <b id="stops">0/8</b></span>
+    <span>🧍 <b id="seats">0/12</b></span>
+    <span>🛟 <b id="lives">3</b></span>
+    <button id="pauseBtn" aria-label="Пауза">⏸</button>
+  </header>
+  <div id="stage">
+    <canvas id="gl" width="1280" height="720"></canvas>
+    <canvas id="bloom" width="256" height="144"></canvas>
+    <canvas id="ui" width="960" height="540"></canvas>
+    <button id="soundBtn" aria-label="Звук">🔊</button>
+    <button id="camBtn" aria-label="Камера">🎥</button>
+    <button id="fsBtn" aria-label="На весь экран">⛶</button>
+    <section id="menu" class="screen">
+      <h1>МАРШРУТКА № 13</h1>
+      <p>Час пик. Сдачу — на ходу!</p>
+      <p id="best"></p>
+      <button class="main" id="startBtn">Начать смену</button>
+      <button id="howBtn">Как играть</button>
+    </section>
+    <section id="how" class="screen hidden">
+      <h2>Как играть</h2>
+      <p><b>A / D</b> — полоса, <b>W</b> — газ, <b>S</b> — тормоз (или стрелки). <b>M</b> — звук, <b>P</b> — пауза, <b>C</b> — вид из кабины / снаружи, <b>F</b> — на весь экран.</p>
+      <p>Остановка: правая полоса, затормозить до нуля в жёлтой зоне.</p>
+      <p>Сдача: кнопки или клавиши <b>1–4</b>. Проезд 40 ₽, иногда платят за двоих и троих.</p>
+      <p><b>Яма или авария — эвакуатор вернёт на прошлую остановку (штраф 150 ₽ и 15 с). Попыток 🛟 всего три!</b></p>
+      <p>Три верных сдачи подряд дают бонус «комбо».</p>
+      <p>Сугробы тормозят, на льду не слушаются тормоза, перед «лежачим» сбавьте ход, пешеходов пропускайте. Опоздавшего можно подождать: затормозите в правой полосе.</p>
+      <button class="main" id="backBtn">Понятно</button>
+    </section>
+    <section id="pause" class="screen hidden">
+      <h2>Перекур</h2>
+      <button class="main" id="resumeBtn">Продолжить</button>
+      <button class="toMenu">В меню</button>
+    </section>
+    <section id="end" class="screen hidden">
+      <h2 id="endTitle"></h2>
+      <p id="endText"></p>
+      <button class="main" id="againBtn">Ещё смена</button>
+      <button class="toMenu">В меню</button>
+    </section>
+  </div>
+  <div id="pay"></div>
+  <nav id="touch">
+    <div><button data-key="left">◀</button><button data-key="right">▶</button></div>
+    <div><button data-key="brake">Тормоз</button><button data-key="gas">Газ</button></div>
+  </nav>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
